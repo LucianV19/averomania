@@ -1,0 +1,25 @@
+{
+  "name": "gala-directorii-anului---platformă-jurizare",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:jury && npm run copy:jury",
+    "build:jury": "cd formular-jurat && npm run build",
+    "copy:jury": "node --input-type=module -e \"import fs from 'node:fs'; import path from 'node:path'; const src=path.join('formular-jurat','dist'); const dest=path.join('dist','formular-jurat'); fs.mkdirSync(dest,{recursive:true}); fs.cpSync(src,dest,{recursive:true});\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.87.3",
+    "pdfjs-dist": "^5.7.284",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
